@@ -13,6 +13,9 @@ Selaimessa toimiva sovellus pianonuottien lukemisen harjoitteluun. Käyttäjä o
 
 - **A – Tunnista nuotti:** viivastolla näkyy nuotti, ja käyttäjä vastaa sävelnimellä (napit C D E F G A H tai näppäimistö). Tasolla 8 valitaan ensin etumerkki (♭ ♮ ♯).
 - **B – Soita kosketin:** viivastolla näkyy nuotti, ja käyttäjä painaa ruudun koskettimistolla oikeaa kosketinta oikeasta oktaavista. Vertailu tehdään MIDI-numeroilla, joten enharmoniset vastineet hyväksytään. Halutessaan käyttäjä voi yhdistää MIDI-koskettimen Web MIDI -rajapinnalla.
+- **X – Tutki viivastoa:** ei pisteitä. Viivaston klikkaus (tai raahaus nappi pohjassa) näyttää nuotin nimen ja korostaa koskettimen; koskettimen klikkaus näyttää nuotin viivastolla.
+- **K – Selaa sointuja** ja **C – Sointuharjoitus** ovat Soinnut-välilehden alla. Soinnut (`CT`, `chord()`) kirjoitetaan teoreettisesti oikein, joten niissä voi esiintyä myös Eis, His, Ces, Fes ja tuplaetumerkit. Harjoituksessa hyväksytään mikä tahansa käännös (vertailu sävelluokilla). Sointutasot ovat `CLEVELS`, edistyminen avaimella `C`+taso.
+- Kaikki koskettimistoa käyttävät tilat jakavat saman `.piano`-elementin, joka siirretään tilan `ans`-osioon.
 
 ## Käsitteet ja nimeäminen
 
@@ -63,6 +66,6 @@ Tasot ovat yhteiset molemmille harjoittelumuodoille, mutta edistyminen seurataan
 
 - Nuotin soittaminen kuulonvaraisesti eli nuottikuulo-harjoitus
 - Aikarajoitettu haastetila
-- Usean nuotin sarjat tai soinnut
+- Usean nuotin sarjat; soinnut bassoavaimella ja käännöksinä viivastolla
 - Tilastot nuoteittain: mitkä menevät useimmin väärin
 - Tiedoston pilkkominen erillisiksi `style.css`- ja `app.js`-tiedostoiksi, jos koodi kasvaa paljon

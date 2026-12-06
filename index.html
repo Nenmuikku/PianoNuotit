@@ -22,8 +22,9 @@ header .in,main{max-width:760px;margin:0 auto}
 h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
 header p{margin:4px 0 0;color:#b9b9c2;font-size:15px}
 main{padding:16px max(4vw,12px) 40px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:5px}
-.tabs button{min-height:46px;border:0;border-radius:10px;background:none;color:var(--mute);font:600 16px "Familjen Grotesk",sans-serif;cursor:pointer}
+[hidden]{display:none!important}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:5px}
+.tabs button{min-height:46px;border:0;border-radius:10px;background:none;color:var(--mute);font:600 16px/1.15 "Familjen Grotesk",sans-serif;cursor:pointer;padding:4px 6px}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
 .lvl{margin-top:14px;display:grid;gap:8px}
 .lvl label{font-size:14px;color:var(--mute)}
@@ -36,7 +37,7 @@ select{width:100%;min-height:46px;font:600 16px "Familjen Grotesk",sans-serif;pa
 #staff .sl{stroke:var(--ink);stroke-width:1.3}
 #staff .clef{font-family:"Noto Music",serif;fill:var(--ink)}
 #staff .note{fill:var(--ink);stroke:var(--ink);transition:fill .15s}
-#staff.ok .note{fill:var(--ok);stroke:var(--ok)}#staff.bad .note{fill:var(--bad);stroke:var(--bad)}
+#staff.ok .note{fill:var(--ok);stroke:var(--ok)}#staff.bad .note{fill:var(--bad);stroke:var(--bad)}#staff.x .note{fill:var(--felt);stroke:var(--felt)}
 #msg{min-height:52px;font-size:19px;font-weight:600;padding:2px 8px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px}
 #msg.ok{color:var(--ok)}#msg.bad{color:var(--bad)}
 #msg small{display:block;width:100%;font-size:14px;font-weight:400;color:var(--mute)}
@@ -45,6 +46,16 @@ select{width:100%;min-height:46px;font:600 16px "Familjen Grotesk",sans-serif;pa
 .ans{margin-top:14px}
 .accs{display:none;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
 .accs.on{display:grid}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.seg button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 17px "Familjen Grotesk",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#cSub{margin:10px 0 0}
+.pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:8px}
+#kType{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pick button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px/1.15 "Familjen Grotesk",sans-serif;cursor:pointer;padding:4px}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pick small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.seg .mu{font:400 24px/0 "Noto Music",serif;vertical-align:-3px;margin-right:4px}
 .accs button,.letters button{min-height:54px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:700 22px "Familjen Grotesk",sans-serif;cursor:pointer}
 .accs button{font:400 24px "Noto Music","Familjen Grotesk",serif;min-height:46px}
 .accs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -61,6 +72,7 @@ select{width:100%;min-height:46px;font:600 16px "Familjen Grotesk",sans-serif;pa
 .kb .w span{display:none}.kb.lab .w span{display:inline}
 .kb .w.ok{background:var(--ok);color:#fff}.kb .b.ok{background:var(--ok)}
 .kb .w.bad{background:var(--bad);color:#fff}.kb .b.bad{background:var(--bad)}
+.kb .w.hl{background:var(--felt);color:#fff}.kb .b.hl{background:var(--felt);box-shadow:none}
 .kb .w:active{background:#dcdad2}.kb .b:active{background:#3d3d44}
 .stats{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .stats div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
@@ -75,7 +87,7 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:p
 .btn.warn{border-color:var(--bad);color:var(--bad)}
 #midiMsg{font-size:14px;color:var(--mute);align-self:center}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--felt);outline-offset:2px}
-@media(max-width:600px){.kb{height:150px}.stats b{font-size:19px}#msg{font-size:17px}}
+@media(max-width:600px){.tabs{grid-template-columns:1fr 1fr}.kb{height:150px}.stats b{font-size:19px}#msg{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -85,6 +97,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   <div class="tabs" role="tablist">
     <button id="tA" role="tab" aria-selected="true">Tunnista nuotti</button>
     <button id="tB" role="tab" aria-selected="false">Soita kosketin</button>
+    <button id="tX" role="tab" aria-selected="false">Tutki viivastoa</button>
+    <button id="tC" role="tab" aria-selected="false">Soinnut</button>
+  </div>
+  <div class="seg" id="cSub" hidden>
+    <button data-m="K" aria-pressed="true">Selaa sointuja</button>
+    <button data-m="C" aria-pressed="false">Harjoittele</button>
   </div>
   <div class="lvl">
     <label for="lvlSel">Taso</label>
@@ -108,6 +126,26 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   <div class="ans" id="ansB" hidden>
     <div class="piano"><div class="felt"></div><div class="kw" id="kw"><div class="kb" id="kb"></div></div></div>
     <p class="hint">Paina viivastolla näkyvää nuottia oikeasta oktaavista. Koskettimistoa voi vierittää sivuttain.</p>
+  </div>
+  <div class="ans" id="ansX" hidden>
+    <div class="seg" id="xClef">
+      <button data-c="G" aria-pressed="true"><span class="mu">𝄞</span>Diskantti</button>
+      <button data-c="F" aria-pressed="false"><span class="mu">𝄢</span>Basso</button>
+    </div>
+    <div class="accs on" id="xAcc">
+      <button data-a="-1" aria-pressed="false" aria-label="Alennusmerkki">♭</button>
+      <button data-a="0" aria-pressed="true" aria-label="Ei etumerkkiä">♮</button>
+      <button data-a="1" aria-pressed="false" aria-label="Ylennysmerkki">♯</button>
+    </div>
+    <p class="hint" id="xHint">Klikkaa viivastoa, niin näet, mikä nuotti on kyseessä ja mikä kosketin sitä vastaa. Kun pidät hiiren nappia pohjassa, voit liikuttaa nuottia ylös ja alas. Puhelimella napauta viivastoa tai liu’uta sormea sen päällä. Voit myös painaa kosketinta, jolloin nuotti näkyy viivastolla. Nuolinäppäimet ↑ ↓ toimivat myös. Viivat ja välit lasketaan alhaalta.</p>
+  </div>
+  <div class="ans" id="ansK" hidden>
+    <div class="pick" id="kRoot" aria-label="Pohjasävel"></div>
+    <div class="pick" id="kType" aria-label="Soinnun tyyppi"></div>
+    <p class="hint">Valitse pohjasävel ja soinnun tyyppi. Soinnun äänet näkyvät koskettimistolla ja viivastolla, ja sointu soi. Klikkaa valittua nappia uudelleen kuullaksesi soinnun taas.</p>
+  </div>
+  <div class="ans" id="ansC" hidden>
+    <p class="hint">Paina soinnun kaikki äänet koskettimistolla. Vastaus tarkistetaan, kun olet painanut oikean määrän koskettimia. Käännökset (esim. E–G–C) hyväksytään. Painetun koskettimen saa pois painamalla sitä uudelleen.</p>
   </div>
   <div class="stats">
     <div><b id="sOk">0</b><span>Oikein</span></div>
@@ -144,13 +182,49 @@ const LEVELS=[
 ];
 const SH=[0,1,3,4,5],FL=[1,2,4,5,6];
 const midi=n=>12*(Math.floor(n.d/7)+1)+SEMI[n.d%7]+n.acc;
-const key=n=>n.clef+n.d+'_'+n.acc;
-function nm(n){const l=n.d%7,L=LET[l];if(!n.acc)return L;if(n.acc>0)return L+'is';return l==6?'B':l==2?'Es':l==5?'As':L+'es'}
-const sci=n=>SCI[n.d%7]+(n.acc>0?'♯':n.acc<0?'♭':'')+Math.floor(n.d/7);
+const key=n=>n.k||n.clef+n.d+'_'+n.acc;
+/* sävelnimi; tuplaetumerkit (esim. Fisis, Heses) esiintyvät vain soinnuissa */
+function nm(n){const l=n.d%7,L=LET[l],a=n.acc;if(!a)return L;if(a>0)return L+'is'.repeat(a);
+  const f=l==6?'B':l==2?'Es':l==5?'As':L+'es';return a==-1?f:l==6?'Heses':f+'es'}
+const accS=a=>a>0?'♯'.repeat(a):a<0?'♭'.repeat(-a):'';
+const sci=n=>SCI[n.d%7]+accS(n.acc)+Math.floor(n.d/7);
+
+/* ---------- soinnut ---------- */
+/* intervallit [kirjainaskeleet, puolisävelaskeleet] pohjasävelestä; alt = pohjasävelet, jotka nimetään ylennettyinä */
+const CT={
+ '':{lab:'Duuri',s:'',iv:[[2,4],[4,7]],n:r=>r+'-duuri'},
+ m:{lab:'Molli',s:'m',iv:[[2,3],[4,7]],n:r=>r.toLowerCase()+'-molli',alt:[1,8]},
+ dim:{lab:'Vähennetty',s:'dim',iv:[[2,3],[4,6]],n:r=>r+' vähennetty',alt:[1,3,8,10]},
+ '+':{lab:'Ylinouseva',s:'+',iv:[[2,4],[4,8]],n:r=>r+' ylinouseva'},
+ sus2:{lab:'Sus2',s:'sus2',iv:[[1,2],[4,7]],n:r=>r+'sus2'},
+ sus4:{lab:'Sus4',s:'sus4',iv:[[3,5],[4,7]],n:r=>r+'sus4'},
+ '7':{lab:'Septimi',s:'7',iv:[[2,4],[4,7],[6,10]],n:r=>r+'7 (septimisointu)'},
+ maj7:{lab:'Suuri septimi',s:'maj7',iv:[[2,4],[4,7],[6,11]],n:r=>r+'maj7 (suuri septimi)'},
+ m7:{lab:'Molliseptimi',s:'m7',iv:[[2,3],[4,7],[6,10]],n:r=>r+'m7 (molliseptimi)',alt:[1,8]}
+};
+const ROOTS=[[0,0],[1,-1],[1,0],[2,-1],[2,0],[3,0],[3,1],[4,0],[5,-1],[5,0],[6,-1],[6,0]],ALT={1:[0,1],3:[1,1],8:[4,1],10:[5,1]};
+function chord(pc,t){const T=CT[t],[l,a]=T.alt&&T.alt.includes(pc)?ALT[pc]:ROOTS[pc],rd=28+l;
+  const ns=[[0,0],...T.iv].map(([ls,st])=>{const d=rd+ls;let acc=((pc+st-SEMI[d%7])%12+12)%12;if(acc>6)acc-=12;return{clef:'G',d,acc}});
+  const r=nm(ns[0]);
+  return{k:'C'+pc+'_'+t,pc,t,ns,ms:ns.map(midi),name:T.n(r),sym:r+T.s,en:SCI[l]+accS(a)+T.s,tones:ns.map(nm).join(' – ')}}
+const WH=[0,2,4,5,7,9,11],ALL=[...Array(12).keys()];
+const CLEVELS=[
+ {t:'1. Duurit valkoisista koskettimista',r:WH,ty:['']},
+ {t:'2. Mollit valkoisista koskettimista',r:WH,ty:['m']},
+ {t:'3. Duurit ja mollit valkoisista',r:WH,ty:['','m']},
+ {t:'4. Kaikki duurit',r:ALL,ty:['']},
+ {t:'5. Kaikki mollit',r:ALL,ty:['m']},
+ {t:'6. Vähennetyt ja ylinousevat',r:ALL,ty:['dim','+']},
+ {t:'7. Sus2 ja sus4',r:ALL,ty:['sus2','sus4']},
+ {t:'8. Septimisoinnut',r:ALL,ty:['7','maj7','m7']},
+ {t:'9. Kaikki soinnut',r:ALL,ty:Object.keys(CT)}
+];
+const cpool=li=>CLEVELS[li].r.flatMap(pc=>CLEVELS[li].ty.map(t=>chord(pc,t)));
 function pool(li){const L=LEVELS[li],o=[];for(const[c,lo,hi]of L.p)for(let d=pd(lo);d<=pd(hi);d++){o.push({clef:c,d,acc:0});if(L.acc){const l=d%7;if(SH.includes(l))o.push({clef:c,d,acc:1});if(FL.includes(l))o.push({clef:c,d,acc:-1})}}return o}
 
-let S={lvl:{A:0,B:0},hist:{},passed:{},w:{},best:0,sound:true,auto:true,lab:true};
+let S={lvl:{A:0,B:0,C:0},hist:{},passed:{},w:{},best:0,sound:true,auto:true,lab:true};
 try{const r=JSON.parse((localStorage.getItem('pianonuotit.v1')||localStorage.getItem('nuottitreeni.v1')));if(r)S=Object.assign(S,r)}catch(e){}
+S.lvl.C=S.lvl.C||0;
 const save=()=>{try{localStorage.setItem('pianonuotit.v1',JSON.stringify(S))}catch(e){}};
 let mode='A',cur=null,prevK='',busy=false,t0=0,accSel=0,pendingLvl=null;
 const ses={ok:0,bad:0,str:0,tt:0,tn:0};
@@ -159,40 +233,56 @@ const ses={ok:0,bad:0,str:0,tt:0,tn:0};
 const SP=14,TOP=56,BOT=TOP+4*SP,NX=196;
 const base=c=>c=='G'?30:18;
 const yOf=(c,d)=>BOT-(d-base(c))*SP/2;
-function draw(n,st){
-  const b=base(n.clef),y=yOf(n.clef,n.d);let h='';
+function staffHead(c){let h='';
   for(let i=0;i<5;i++)h+=`<line class="sl" x1="8" x2="292" y1="${TOP+i*SP}" y2="${TOP+i*SP}"/>`;
   h+=`<line class="sl" x1="8" x2="8" y1="${TOP}" y2="${BOT}"/><line class="sl" x1="292" x2="292" y1="${TOP}" y2="${BOT}"/>`;
-  h+=n.clef=='G'?`<text class="clef" x="14" y="${BOT}" font-size="${SP*4}">𝄞</text>`:`<text class="clef" x="16" y="${TOP+SP*3.2}" font-size="${SP*4}">𝄢</text>`;
-  let g='';
+  return h+(c=='G'?`<text class="clef" x="14" y="${BOT}" font-size="${SP*4}">𝄞</text>`:`<text class="clef" x="16" y="${TOP+SP*3.2}" font-size="${SP*4}">𝄢</text>`)}
+/* sointu kokonuotteina; sekunnin ylempi nuotti siirretään oikealle, etumerkit porrastetaan */
+function drawChord(ns,st){const c=ns[0].clef,b=base(c),N=[...ns].sort((p,q)=>p.d-q.d);let h=staffHead(c),g='';
+  const sx=[];N.forEach((n,i)=>sx[i]=i>0&&n.d-N[i-1].d==1&&!sx[i-1]);
+  const lo=N[0].d,hi=N[N.length-1].d,x2=NX+14+(sx.some(Boolean)?17:0),ln=k=>`<line x1="${NX-14}" x2="${x2}" y1="${yOf(c,k)}" y2="${yOf(c,k)}" stroke-width="1.6"/>`;
+  for(let k=b-2;k>=lo;k-=2)g+=ln(k);for(let k=b+10;k<=hi;k+=2)g+=ln(k);
+  N.forEach((n,i)=>{const x=NX+(sx[i]?17:0),y=yOf(c,n.d);
+    g+=`<ellipse cx="${x}" cy="${y}" rx="8.6" ry="6" stroke="none"/><ellipse cx="${x}" cy="${y}" rx="4.4" ry="2.8" transform="rotate(-40 ${x} ${y})" stroke="none" style="fill:var(--paper)"/>`});
+  const pl=[];[...N].reverse().forEach(n=>{if(!n.acc)return;let col=0;while(pl.some(p=>p.col==col&&p.d-n.d<6))col++;pl.push({d:n.d,col});
+    g+=`<text x="${NX-30-col*14-(Math.abs(n.acc)>1?4:0)}" y="${yOf(c,n.d)+(n.acc>0?8:6)}" font-size="${SP*3}" stroke="none" font-family="Noto Music,serif">${n.acc==2?'𝄪':n.acc==-2?'𝄫':n.acc>0?'♯':'♭'}</text>`});
+  const s=$('#staff');s.innerHTML=h+`<g class="note">${g}</g>`;s.setAttribute('class',st||'');s.setAttribute('aria-label','Sointu viivastolla')}
+function draw(n,st){
+  const b=base(n.clef);let h=staffHead(n.clef);
+  if(n.d!=null){const y=yOf(n.clef,n.d);let g='';
   for(let k=b-2;k>=n.d;k-=2)g+=`<line x1="${NX-16}" x2="${NX+16}" y1="${yOf(n.clef,k)}" y2="${yOf(n.clef,k)}" stroke-width="1.6"/>`;
   for(let k=b+10;k<=n.d;k+=2)g+=`<line x1="${NX-16}" x2="${NX+16}" y1="${yOf(n.clef,k)}" y2="${yOf(n.clef,k)}" stroke-width="1.6"/>`;
   const up=n.d<b+4;
   g+=up?`<line x1="${NX+7.4}" x2="${NX+7.4}" y1="${y-1}" y2="${y-SP*3.5}" stroke-width="1.6"/>`:`<line x1="${NX-7.4}" x2="${NX-7.4}" y1="${y+1}" y2="${y+SP*3.5}" stroke-width="1.6"/>`;
   g+=`<ellipse cx="${NX}" cy="${y}" rx="8.2" ry="5.8" transform="rotate(-20 ${NX} ${y})" stroke="none"/>`;
   if(n.acc)g+=`<text x="${NX-30}" y="${y+(n.acc>0?8:6)}" font-size="${SP*3}" stroke="none" font-family="Noto Music,serif">${n.acc>0?'♯':'♭'}</text>`;
-  h+=`<g class="note">${g}</g>`;
+  h+=`<g class="note">${g}</g>`}
   const s=$('#staff');s.innerHTML=h;s.setAttribute('class',st||'');
   s.setAttribute('aria-label',n.clef=='G'?'Diskanttiavain, nuotti':'Bassoavain, nuotti');
 }
 
 /* ---------- sound ---------- */
 let ac=null;
-function play(m){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();
-  const f=440*2**((m-69)/12),t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);
-  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.28,t+0.008);g.gain.exponentialRampToValueAtTime(0.0008,t+1.4);
+function play(m,v=1,dl=0){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();
+  const f=440*2**((m-69)/12),t=ac.currentTime+dl,g=ac.createGain();g.connect(ac.destination);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.28*v,t+0.008);g.gain.exponentialRampToValueAtTime(0.0008,t+1.4);
   [[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(([k,ty,a])=>{const o=ac.createOscillator(),og=ac.createGain();o.type=ty;o.frequency.value=f*k;og.gain.value=a;o.connect(og).connect(g);o.start(t);o.stop(t+1.5)})}catch(e){}}
+/* sointu: äänet hieman porrastettuina, hiljempaa ettei summa särje */
+const playChord=(ms,dl=0)=>[...ms].sort((a,b)=>a-b).forEach((m,i)=>play(m,.5,dl+i*.05));
 
 /* ---------- flow ---------- */
 const lvl=()=>S.lvl[mode];
 const hk=()=>mode+lvl();
-function pick(){const P=pool(lvl());let c=P.filter(n=>key(n)!=prevK);if(!c.length)c=P;
+const LV=()=>mode=='C'?CLEVELS:LEVELS;
+function pick(){const P=(mode=='C'?cpool:pool)(lvl());let c=P.filter(n=>key(n)!=prevK);if(!c.length)c=P;
   const ws=c.map(n=>S.w[key(n)]||1),tot=ws.reduce((a,b)=>a+b,0);let r=Math.random()*tot;
   for(let i=0;i<c.length;i++){r-=ws[i];if(r<=0)return c[i]}return c[c.length-1]}
 function setMsg(t,cls,sub){const m=$('#msg');m.className=cls||'';m.textContent=t;if(sub){const s=document.createElement('small');s.textContent=sub;m.append(s)}}
-function next(){cur=pick();prevK=key(cur);draw(cur);busy=false;t0=performance.now();
-  document.querySelectorAll('.ok,.bad').forEach(e=>{if(e.id!='msg'&&e.id!='staff')e.classList.remove('ok','bad')});
-  setAcc(0);setMsg(mode=='A'?'Mikä nuotti tämä on?':'Soita tämä nuotti')}
+function next(){cur=pick();prevK=key(cur);busy=false;t0=performance.now();cSel.clear();
+  document.querySelectorAll('.ok,.bad,#kb .hl').forEach(e=>{if(e.id!='msg'&&e.id!='staff')e.classList.remove('ok','bad','hl')});
+  setAcc(0);
+  if(mode=='C'){draw({clef:'G',d:null});setMsg('Soita: '+cur.name,'',cur.sym+' · '+cur.ms.length+' ääntä · '+cur.en)}
+  else{draw(cur);setMsg(mode=='A'?'Mikä nuotti tämä on?':'Soita tämä nuotti')}}
 function record(ok){
   const dt=(performance.now()-t0)/1000;ses.tt+=dt;ses.tn++;
   ok?(ses.ok++,ses.str++):(ses.bad++,ses.str=0);S.best=Math.max(S.best,ses.str);
@@ -200,12 +290,28 @@ function record(ok){
   const h=(S.hist[hk()]=S.hist[hk()]||[]);h.push(ok?1:0);if(h.length>20)h.shift();
   if(h.length>=20&&h.reduce((a,b)=>a+b,0)>=18&&!S.passed[hk()]){S.passed[hk()]=1;
     const nx=lvl()+1;let t='Taso läpäisty, hienoa!';
-    if(nx<LEVELS.length&&S.auto){pendingLvl=nx;t+=' Siirrytään tasolle '+LEVELS[nx].t.replace(/^\d+\. /,'')+'.'}
-    else if(nx>=LEVELS.length)t='Kaikki tasot läpäisty tässä harjoituksessa. Mahtavaa!';
+    if(nx<LV().length&&S.auto){pendingLvl=nx;t+=' Siirrytään tasolle '+LV()[nx].t.replace(/^\d+\. /,'')+'.'}
+    else if(nx>=LV().length)t='Kaikki tasot läpäisty tässä harjoituksessa. Mahtavaa!';
     banner(t);fillSel()}
   save();stats()}
 function banner(t){const b=$('#banner');b.textContent=t;b.classList.add('on');clearTimeout(banner.t);banner.t=setTimeout(()=>b.classList.remove('on'),5000)}
-function after(ok){draw(cur,ok?'ok':'bad');setTimeout(()=>{if(pendingLvl!=null){S.lvl[mode]=pendingLvl;pendingLvl=null;save();setupLevel()}else next()},ok?700:1800)}
+function after(ok){const md=mode,c=cur;mode=='C'?drawChord(cur.ns,ok?'ok':'bad'):draw(cur,ok?'ok':'bad');
+  setTimeout(()=>{if(mode!=md||cur!=c)return;if(pendingLvl!=null){S.lvl[mode]=pendingLvl;pendingLvl=null;save();setupLevel()}else next()},ok?(md=='C'?1400:700):(md=='C'?3000:1800))}
+/* sointuharjoitus: koskettimet valitaan yksi kerrallaan; tarkistus kun valittuna on soinnun verran ääniä */
+const cSel=new Set();
+function cToggle(m,el,snd){if(busy||!cur)return;el=el||$(`#kb [data-m="${m}"]`);
+  if(cSel.has(m)){cSel.delete(m);el&&el.classList.remove('hl');return}
+  cSel.add(m);el&&el.classList.add('hl');snd&&play(m,.7);
+  if(cSel.size<cur.ms.length)return;
+  busy=true;const want=new Set(cur.ms.map(x=>x%12)),got=[...cSel].map(x=>x%12);
+  const ok=new Set(got).size==want.size&&got.every(x=>want.has(x));record(ok);
+  document.querySelectorAll('#kb .hl').forEach(k=>k.classList.remove('hl'));
+  for(const x of cSel){const k=$(`#kb [data-m="${x}"]`);k&&k.classList.add(want.has(x%12)?'ok':'bad')}
+  if(!ok)for(const x of cur.ms){const k=$(`#kb [data-m="${x}"]`);k&&k.classList.add('ok')}
+  if(snd)playChord(ok?[...cSel]:cur.ms,.35);
+  if(ok)setMsg('Oikein! '+cur.name,'ok',cur.tones);
+  else setMsg('Oikea sointu: '+cur.tones,'bad',cur.name+' · oikeat koskettimet vihreällä');
+  after(ok)}
 function answerA(l){if(busy||!cur)return;busy=true;const ok=l==cur.d%7&&accSel==cur.acc;record(ok);play(midi(cur));
   const btn=$('#letters').children[l];btn.classList.add(ok?'ok':'bad');
   if(ok)setMsg('Oikein! '+nm(cur),'ok',sci(cur));
@@ -227,11 +333,11 @@ $('#letters').innerHTML=[...LET].map((L,i)=>`<button data-l="${i}" aria-label="$
 $('#letters').addEventListener('click',e=>{const b=e.target.closest('button');b&&answerA(+b.dataset.l)});
 function setAcc(a){accSel=a;document.querySelectorAll('#accs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a==a))}
 $('#accs').addEventListener('click',e=>{const b=e.target.closest('button');b&&setAcc(+b.dataset.a)});
-function fillSel(){$('#lvlSel').innerHTML=LEVELS.map((L,i)=>`<option value="${i}">${L.t}${S.passed[mode+i]?'  ✓':''}</option>`).join('');$('#lvlSel').value=lvl()}
+function fillSel(){$('#lvlSel').innerHTML=LV().map((L,i)=>`<option value="${i}">${L.t}${S.passed[mode+i]?'  ✓':''}</option>`).join('');$('#lvlSel').value=lvl()}
 $('#lvlSel').addEventListener('change',e=>{S.lvl[mode]=+e.target.value;save();setupLevel()});
 function buildKb(){
-  const P=pool(lvl()),ms=P.map(midi),lo=Math.min(...ms),hi=Math.max(...ms);
-  const start=lo-((lo%12)+12)%12;let end=hi%12==0?hi:hi+(11-hi%12);
+  const X=mode=='X',ms=X?xRange(xClef).map(d=>midi({d,acc:0})):mode=='K'||mode=='C'?[60,83]:pool(lvl()).map(midi),lo=Math.min(...ms),hi=Math.max(...ms);
+  const start=X?lo:lo-((lo%12)+12)%12;let end=X?hi:hi%12==0?hi:hi+(11-hi%12);
   let wi=0,h='',bl='';
   for(let m=start;m<=end;m++){const pc=m%12;
     if([1,3,6,8,10].includes(pc))bl+=`<button class="b" data-m="${m}" aria-label="Musta kosketin" style="left:calc(var(--kw)*${wi} - var(--kw)*.31)"></button>`;
@@ -240,21 +346,81 @@ function buildKb(){
 function size(center){const kb=$('#kb'),w=$('#kw'),n=+kb.dataset.n||7;const kw=Math.max(40,(w.clientWidth)/n);kb.style.setProperty('--kw',kw+'px');
   if(center){const c=kb.querySelector('[data-m="60"]');w.scrollLeft=c?c.offsetLeft-w.clientWidth/2+kw/2:0}}
 const ro=new ResizeObserver(()=>size(false));ro.observe($('#kw'));
-$('#kb').addEventListener('click',e=>{const b=e.target.closest('button');b&&answerB(+b.dataset.m,b)});
-function setupLevel(){fillSel();$('#accs').classList.toggle('on',!!LEVELS[lvl()].acc);
-  $('#hintA').textContent=LEVELS[lvl()].acc?'Valitse ensin etumerkki (♭, ♮ tai ♯) ja sitten sävel. Esim. ♯ + F = Fis, ♭ + H = B.':'Vinkki: voit vastata myös näppäimistöllä (C, D, E, F, G, A, H).';
-  if(mode=='B')buildKb();stats();next()}
-function setMode(m){mode=m;$('#tA').setAttribute('aria-selected',m=='A');$('#tB').setAttribute('aria-selected',m=='B');
-  $('#ansA').hidden=m!='A';$('#ansB').hidden=m!='B';setupLevel()}
-$('#tA').addEventListener('click',()=>setMode('A'));$('#tB').addEventListener('click',()=>setMode('B'));
-document.addEventListener('keydown',e=>{if(mode!='A'||e.ctrlKey||e.metaKey||e.altKey)return;const i=LET.indexOf(e.key.toUpperCase());if(i>=0&&e.key.length==1)answerA(i)});
+$('#kb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;
+  mode=='X'?xKey(m,true):mode=='C'?cToggle(m,b,true):mode=='K'?play(m):answerB(m,b)});
+function setupLevel(){fillSel();$('#accs').classList.toggle('on',!!LV()[lvl()].acc);
+  $('#hintA').textContent=LV()[lvl()].acc?'Valitse ensin etumerkki (♭, ♮ tai ♯) ja sitten sävel. Esim. ♯ + F = Fis, ♭ + H = B.':'Vinkki: voit vastata myös näppäimistöllä (C, D, E, F, G, A, H).';
+  if(mode=='B'||mode=='C')buildKb();stats();next()}
+/* tilat: A tunnista, B soita, X tutki viivastoa, K selaa sointuja, C sointuharjoitus */
+let cLast='K';
+function setMode(m){mode=m;const ch=m=='K'||m=='C';if(ch)cLast=m;
+  ['A','B','X'].forEach(k=>$('#t'+k).setAttribute('aria-selected',m==k));$('#tC').setAttribute('aria-selected',ch);
+  ['A','B','X','K','C'].forEach(k=>$('#ans'+k).hidden=m!=k);
+  $('#cSub').hidden=!ch;document.querySelectorAll('#cSub button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));
+  $('.lvl').hidden=$('.stats').hidden=m=='X'||m=='K';
+  const s=$('#staff');s.style.touchAction=m=='X'?'none':'';s.style.cursor=m=='X'?'pointer':'';
+  if(m!='A'){const t=$('#ans'+m);t.insertBefore($('.piano'),t.querySelector('.hint'))}
+  if(m=='X'||m=='K'){$('#banner').classList.remove('on');pendingLvl=null;cur=null;buildKb()}
+  if(m=='X'){xD=null;xShow()}else if(m=='K'){kRender();kShow(false)}else setupLevel()}
+$('#tA').addEventListener('click',()=>setMode('A'));$('#tB').addEventListener('click',()=>setMode('B'));$('#tX').addEventListener('click',()=>setMode('X'));
+$('#tC').addEventListener('click',()=>setMode(cLast));
+$('#cSub').addEventListener('click',e=>{const b=e.target.closest('button');b&&b.dataset.m!=mode&&setMode(b.dataset.m)});
+
+/* ---------- sointujen selaus ---------- */
+let kPc=0,kT='';
+function kRender(){
+  $('#kRoot').innerHTML=ALL.map(pc=>`<button data-pc="${pc}" aria-pressed="${pc==kPc}">${chord(pc,kT).ns.map(nm)[0]}</button>`).join('');
+  $('#kType').innerHTML=Object.keys(CT).map(t=>`<button data-t="${t}" aria-pressed="${t==kT}">${CT[t].lab}<small>${chord(kPc,t).sym}</small></button>`).join('')}
+function kShow(snd){const c=chord(kPc,kT);drawChord(c.ns,'x');
+  document.querySelectorAll('#kb .hl,#kb .ok,#kb .bad').forEach(k=>k.classList.remove('hl','ok','bad'));
+  c.ms.forEach(m=>{const k=$(`#kb [data-m="${m}"]`);k&&k.classList.add('hl')});
+  setMsg(c.name,'',c.tones+' · '+c.en);snd&&playChord(c.ms)}
+$('#kRoot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kPc=+b.dataset.pc;kRender();kShow(true)});
+$('#kType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kT=b.dataset.t;kRender();kShow(true)});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(mode=='X'&&(e.key=='ArrowUp'||e.key=='ArrowDown')){e.preventDefault();const[lo,hi]=xRange(xClef);xD=Math.max(lo,Math.min(hi,(xD??base(xClef)+4)+(xD==null?0:e.key=='ArrowUp'?1:-1)));xShow();return}
+  if(mode!='A')return;const i=LET.indexOf(e.key.toUpperCase());if(i>=0&&e.key.length==1)answerA(i)});
+
+/* ---------- explore ---------- */
+let xClef='G',xAcc=0,xD=null;
+function xRange(c){return[base(c)-6,base(c)+14]}
+function xNote(){if(xD==null)return null;const l=xD%7,a=xAcc>0&&SH.includes(l)?1:xAcc<0&&FL.includes(l)?-1:0;return{clef:xClef,d:xD,acc:a}}
+function pos(n){const r=n.d-base(n.clef);
+  if(r%2==0){if(r>=0&&r<=8)return(r/2+1)+'. viiva';return r<0?(-r/2)+'. apuviiva alhaalla':((r-8)/2)+'. apuviiva ylhäällä'}
+  if(r>0&&r<8)return((r+1)/2)+'. väli';
+  if(r<0){const k=(-r-1)/2;return k?k+'. apuviivan alla':'alimman viivan alla'}
+  const k=(r-9)/2;return k?k+'. apuviivan yllä':'ylimmän viivan yllä'}
+function xShow(){const n=xNote();
+  document.querySelectorAll('#kb .hl').forEach(k=>k.classList.remove('hl'));
+  const k=n&&$(`#kb [data-m="${midi(n)}"]`);
+  if(k){k.classList.add('hl');const w=$('#kw'),L=k.offsetLeft,W=k.offsetWidth;if(L<w.scrollLeft||L+W>w.scrollLeft+w.clientWidth)w.scrollLeft=L-w.clientWidth/2+W/2}
+  if(!n){draw({clef:xClef,d:null});setMsg('Klikkaa viivastoa tai kosketinta','','Nuotin nimi näkyy heti');return}
+  draw(n,'x');let sub=sci(n)+' · '+pos(n);
+  if(xAcc&&!n.acc)sub+=' · '+(xAcc>0?'ylennys':'alennus')+'merkkiä ei käytetä tälle sävelelle';
+  setMsg(nm(n),'',sub)}
+function xAt(e){const s=$('#staff'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse()),[lo,hi]=xRange(xClef);
+  return Math.max(lo,Math.min(hi,base(xClef)+Math.round((BOT-p.y)/(SP/2))))}
+/* nuotti näkyy vasta painettaessa; painettuna raahaaminen siirtää sitä, ja nuotti jää näkyviin */
+const xMove=e=>{if(mode!='X'||(e.type=='pointermove'&&!(e.buttons&1)))return;const d=xAt(e);if(d!=xD){xD=d;xShow()}};
+$('#staff').addEventListener('pointermove',xMove);$('#staff').addEventListener('pointerdown',xMove);
+$('#staff').addEventListener('click',e=>{if(mode!='X')return;xD=xAt(e);xShow();play(midi(xNote()))});
+$('#xClef').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;xClef=b.dataset.c;
+  document.querySelectorAll('#xClef button').forEach(x=>x.setAttribute('aria-pressed',x==b));buildKb();xD=null;xShow()});
+function setXAcc(a){xAcc=a;document.querySelectorAll('#xAcc button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.a==a))}
+$('#xAcc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setXAcc(+b.dataset.a);xShow()});
+/* kosketin → nuotti viivastolle; musta kosketin ylennyksenä, tai alennuksena jos ♭ on valittu */
+function xKey(m,snd){const pc=((m%12)+12)%12,o=Math.floor(m/12)-1;let i=SEMI.indexOf(pc),a=0;
+  if(i<0){a=xAcc<0?-1:1;i=SEMI.indexOf(pc-a)}
+  const d=o*7+i,[lo,hi]=xRange(xClef);
+  if(d>=lo&&d<=hi){setXAcc(a);xD=d;xShow()}
+  snd&&play(m)}
 const opt=(id,k,fn)=>{const c=$(id);c.checked=S[k];c.addEventListener('change',()=>{S[k]=c.checked;save();fn&&fn()})};
 opt('#oSound','sound');opt('#oAuto','auto');opt('#oLab','lab',()=>$('#kb').classList.toggle('lab',S.lab));
 let rs=0;$('#reset').addEventListener('click',e=>{if(!rs){rs=1;e.target.textContent='Paina uudelleen vahvistaaksesi';setTimeout(()=>{rs=0;e.target.textContent='Nollaa edistyminen'},4000);return}
-  rs=0;e.target.textContent='Nollaa edistyminen';S.hist={};S.passed={};S.w={};S.best=0;S.lvl={A:0,B:0};Object.assign(ses,{ok:0,bad:0,str:0,tt:0,tn:0});save();setupLevel()});
+  rs=0;e.target.textContent='Nollaa edistyminen';S.hist={};S.passed={};S.w={};S.best=0;S.lvl={A:0,B:0,C:0};Object.assign(ses,{ok:0,bad:0,str:0,tt:0,tn:0});save();setMode(mode)});
 $('#midiBtn').addEventListener('click',()=>{const m=$('#midiMsg');
   try{if(!navigator.requestMIDIAccess)throw 0;navigator.requestMIDIAccess().then(a=>{let n=0;
-    const hook=()=>{n=0;for(const i of a.inputs.values()){n++;i.onmidimessage=ev=>{const[s,no,v]=ev.data;if((s&0xf0)==0x90&&v>0){if(mode=='B')answerB(no,$(`#kb [data-m="${no}"]`))}}}m.textContent=n?`Yhdistetty (${n}) – toimii Soita kosketin -tilassa`:'Ei MIDI-laitteita löytynyt'};
+    const hook=()=>{n=0;for(const i of a.inputs.values()){n++;i.onmidimessage=ev=>{const[s,no,v]=ev.data;if((s&0xf0)==0x90&&v>0){if(mode=='B')answerB(no,$(`#kb [data-m="${no}"]`));else if(mode=='X')xKey(no,false);else if(mode=='C')cToggle(no,null,false)}}}m.textContent=n?`Yhdistetty (${n})`:'Ei MIDI-laitteita löytynyt'};
     hook();a.onstatechange=hook}).catch(()=>{m.textContent='Selain ei salli MIDI-yhteyttä tässä näkymässä'})}catch(e){m.textContent='Selain ei tue MIDI-yhteyttä'}});
 setMode('A');
 }
